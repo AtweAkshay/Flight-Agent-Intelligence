@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AI Flight Finder</title>
+    <style>
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: #f0f2f5;
+            margin: 0;
+            padding: 20px;
+            color: #333;
+        }
+        .container {
+            max-width: 800px;
+            margin: 0 auto;
+            background: white;
+            padding: 30px;
+            border-radius: 12px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+        }
+        h1 { text-align: center; color: #2c3e50; }
+        .logo { font-size: 3em; display: block; text-align: center; margin-bottom: 10px; }
+        
+        /* Form Styles */
+        form { margin-bottom: 30px; }
+        textarea {
+            width: 100%;
+            height: 80px;
+            padding: 15px;
+            border: 2px solid #e0e0e0;
+            border-radius: 8px;
+            font-size: 16px;
+            box-sizing: border-box;
+            resize: vertical;
+        }
+        textarea:focus { border-color: #3498db; outline: none; }
+        button {
+            background-color: #3498db;
+            color: white;
+            border: none;
+            padding: 12px 25px;
+            font-size: 16px;
+            border-radius: 6px;
+            cursor: pointer;
+            margin-top: 10px;
+            width: 100%;
+            font-weight: bold;
+        }
+        button:hover { background-color: #2980b9; }
+
+        /* Results Styles */
+        .error { background-color: #fee; color: #c0392b; padding: 15px; border-radius: 6px; margin-bottom: 20px; border: 1px solid #f5c6cb; }
+        .flight-card {
+            border: 1px solid #eee;
+            border-radius: 8px;
+            padding: 20px;
+            margin-bottom: 15px;
+            background: #fff;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            transition: transform 0.2s;
+        }
+        .flight-card:hover { transform: translateY(-2px); box-shadow: 0 4px 8px rgba(0,0,0,0.05); }
+        .flight-info h3 { margin: 0 0 5px 0; color: #2c3e50; font-size: 1.1em; }
+        .flight-route { color: #7f8c8d; font-size: 0.95em; margin-top: 5px; }
+        .flight-price { font-size: 1.4em; font-weight: bold; color: #27ae60; }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <span class="logo">✈️</span>
+        <h1>AI Flight Finder</h1>
+        
+        <form method="POST">
+            <textarea name="prompt" placeholder="Describe your trip (e.g., 'I need a flight from New York to London next Friday under $700')">{{ prompt }}</textarea>
+            <button type="submit">Find Flights</button>
+        </form>
+
+        {% if error %}
+            <div class="error">{{ error }}</div>
+        {% endif %}
+
+        {% for flight in results %}
+            <div class="flight-card">
+                <div class="flight-info">
+                    <!-- We access the first leg of the flight to get airline info -->
+                    <h3>{{ flight.flights[0].airline }}</h3>
+                    <div class="flight-route">
+                        {% for leg in flight.flights %}
+                            <div>
+                                <strong>{{ leg.departure_airport.id }}</strong> {{ leg.departure_airport.time }} 
+                                ➝ 
+                                <strong>{{ leg.arrival_airport.id }}</strong> {{ leg.arrival_airport.time }}
+                                <span style="color:#999">({{ leg.duration }} min)</span>
+                            </div>
+                        {% endfor %}
+                    </div>
+                </div>
+                <div class="flight-price">${{ flight.price }}</div>
+            </div>
+        {% endfor %}
+    </div>
+</body>
+</html>

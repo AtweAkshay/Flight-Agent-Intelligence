@@ -1,0 +1,42 @@
+# Dependency directories
+node_modules/
+jspm_packages/
+.venv/
+venv/
+ENV/
+env/
+__pycache__/
+*.pyc
+*.pyo
+*.pyd
+
+# Build outputs
+dist/
+tmp/
+out/
+build/
+.next/
+.nuxt/
+
+# Environment and sensitive configuration files
+.env
+.env.local
+.env.development.local
+.env.test.local
+.env.production.local
+.env.txt
+*.env
+*.env.txt
+
+# OS metadata
+.DS_Store
+Thumbs.db
+
+# Editor configurations and IDE metadata
+.idea/
+.vscode/
+*.suo
+*.ntvs*
+*.njsproj
+*.sln
+*.sw?
